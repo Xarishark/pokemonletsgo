@@ -15,7 +15,8 @@
   "start": {
     "program": ["build/lasrecomp.exe"],
     "args": ["--play"],
-    "env": { "LARECOMP_DATA_ROOT": "{install}" }
+    "env": { "LARECOMP_DATA_ROOT": "{install}" },
+    "opens": "game"
   },
   "prepare": {
     "program": ["build/lasrecomp.exe"],
@@ -26,7 +27,17 @@
     "keeps_copy": true
   },
   "system": {
-    "windows": { "version": "10", "graphics": { "vulkan": "1.3" } }
+    "windows": {
+      "version": "10",
+      "graphics": { "vulkan": "1.3" },
+      "minimum": {
+        "os": "Windows 10 or 11 (64-bit)",
+        "cpu": "x86-64 with SSE4.2 (AVX2 strongly recommended)",
+        "gpu": "Vulkan 1.3 capable GPU",
+        "ram": "~4 GB while playing (~5.2 GB during initial recompilation)",
+        "storage": "~6 GB free space"
+      }
+    }
   },
   "config": [
     {
